@@ -17,7 +17,7 @@ import { AppSidebar } from "./AppSidebar";
 import { HistoryDialog } from "./HistoryDialog";
 import { DIRECTORIES, type DirNode, type DirectoryKey } from "@/lib/directory-types";
 import { useDirectory } from "@/lib/use-directory";
-import { collectIds, countNodes, findNode, maxDepth } from "@/lib/tree-utils";
+import { collectIds, countNodes, maxDepth } from "@/lib/tree-utils";
 
 type DropPos = "before" | "after" | "inside";
 
