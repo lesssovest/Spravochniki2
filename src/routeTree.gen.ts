@@ -10,33 +10,69 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DirectoryItSystemsRouteImport } from './routes/directory.it-systems'
+import { Route as DirectoryOrgRouteImport } from './routes/directory.org'
+import { Route as DirectoryProcessesRouteImport } from './routes/directory.processes'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DirectoryItSystemsRoute = DirectoryItSystemsRouteImport.update({
+  id: '/directory/it-systems',
+  path: '/directory/it-systems',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DirectoryOrgRoute = DirectoryOrgRouteImport.update({
+  id: '/directory/org',
+  path: '/directory/org',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DirectoryProcessesRoute = DirectoryProcessesRouteImport.update({
+  id: '/directory/processes',
+  path: '/directory/processes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/directory/it-systems': typeof DirectoryItSystemsRoute
+  '/directory/org': typeof DirectoryOrgRoute
+  '/directory/processes': typeof DirectoryProcessesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/directory/it-systems': typeof DirectoryItSystemsRoute
+  '/directory/org': typeof DirectoryOrgRoute
+  '/directory/processes': typeof DirectoryProcessesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/directory/it-systems': typeof DirectoryItSystemsRoute
+  '/directory/org': typeof DirectoryOrgRoute
+  '/directory/processes': typeof DirectoryProcessesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/directory/it-systems' | '/directory/org' | '/directory/processes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/directory/it-systems' | '/directory/org' | '/directory/processes'
+  id:
+    | '__root__'
+    | '/'
+    | '/directory/it-systems'
+    | '/directory/org'
+    | '/directory/processes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DirectoryItSystemsRoute: typeof DirectoryItSystemsRoute
+  DirectoryOrgRoute: typeof DirectoryOrgRoute
+  DirectoryProcessesRoute: typeof DirectoryProcessesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,22 +84,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/directory/it-systems': {
+      id: '/directory/it-systems'
+      path: '/directory/it-systems'
+      fullPath: '/directory/it-systems'
+      preLoaderRoute: typeof DirectoryItSystemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/directory/org': {
+      id: '/directory/org'
+      path: '/directory/org'
+      fullPath: '/directory/org'
+      preLoaderRoute: typeof DirectoryOrgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/directory/processes': {
+      id: '/directory/processes'
+      path: '/directory/processes'
+      fullPath: '/directory/processes'
+      preLoaderRoute: typeof DirectoryProcessesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DirectoryItSystemsRoute: DirectoryItSystemsRoute,
+  DirectoryOrgRoute: DirectoryOrgRoute,
+  DirectoryProcessesRoute: DirectoryProcessesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
