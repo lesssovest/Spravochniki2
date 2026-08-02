@@ -42,8 +42,7 @@ function seedHistory(key: DirectoryKey): HistoryEntry[] {
       id: `seed-${key}`,
       timestamp: new Date(2026, 6, 24, 10, 12).toISOString(),
       user: "Норм",
-      action: "Добавить",
-      groups,
+      sections: [{ action: "Добавить", groups }],
     },
   ];
 }
