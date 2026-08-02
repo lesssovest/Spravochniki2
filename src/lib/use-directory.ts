@@ -6,6 +6,7 @@ import {
   type DirectoryKey,
   type HistoryEntry,
   type HistoryGroup,
+  type HistorySection,
 } from "./directory-types";
 import {
   ancestors,
@@ -42,8 +43,7 @@ function seedHistory(key: DirectoryKey): HistoryEntry[] {
       id: `seed-${key}`,
       timestamp: new Date(2026, 6, 24, 10, 12).toISOString(),
       user: "Норм",
-      action: "Добавить",
-      groups,
+      sections: [{ action: "Добавить", groups }],
     },
   ];
 }
@@ -128,22 +128,17 @@ function buildHistory(baseline: DirNode[], current: DirNode[]): HistoryEntry[] {
   });
 
   const ts = new Date().toISOString();
-  const entries: HistoryEntry[] = [];
-  const push = (action: HistoryEntry["action"], groups: HistoryGroup[]) => {
+  const sections: HistorySection[] = [];
+  const push = (action: HistorySection["action"], groups: HistoryGroup[]) => {
     if (!groups.length) return;
-    entries.push({
-      id: `${action}-${ts}-${entries.length}`,
-      timestamp: ts,
-      user: CURRENT_USER,
-      action,
-      groups,
-    });
+    sections.push({ action, groups });
   };
   push("Добавить", added);
   push("Редактировать", edited);
   push("Архивировать", archived);
   push("Изменить уровень", moved);
-  return entries;
+  if (!sections.length) return [];
+  return [{ id: `save-${ts}`, timestamp: ts, user: CURRENT_USER, sections }];
 }
 
 let counter = 0;
@@ -186,6 +181,15 @@ export function useDirectory(key: DirectoryKey) {
       if (!was || was.name !== now.name || was.active !== now.active || was.parent !== now.parent) {
         ids.add(id);
       }
+    });
+    return ids;
+  }, [baseline, nodes]);
+
+  const newIds = useMemo(() => {
+    const before = snapshot(baseline);
+    const ids = new Set<string>();
+    snapshot(nodes).forEach((_now, id) => {
+      if (!before.has(id)) ids.add(id);
     });
     return ids;
   }, [baseline, nodes]);
@@ -277,6 +281,7 @@ export function useDirectory(key: DirectoryKey) {
     nodes,
     history,
     changedIds,
+    newIds,
     isDirty,
     hydrated,
     addNode,

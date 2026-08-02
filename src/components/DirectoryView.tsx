@@ -11,6 +11,7 @@ import {
   History,
   Pencil,
   Plus,
+  Trash2,
   X,
 } from "lucide-react";
 import { AppSidebar } from "./AppSidebar";
@@ -102,7 +103,7 @@ export function DirectoryView({ dirKey }: { dirKey: DirectoryKey }) {
         if (hideInactive && !node.active) return null;
         if (matches && !matches.has(node.id)) return null;
         const isCollapsed = collapsed.has(node.id) && !matches;
-        const changed = dir.changedIds.has(node.id);
+        const isNew = dir.newIds.has(node.id);
         const isDropTarget = dropTarget?.id === node.id;
 
         return (
@@ -203,17 +204,13 @@ export function DirectoryView({ dirKey }: { dirKey: DirectoryKey }) {
                   </button>
 
                   <div className="flex shrink-0 items-center gap-2">
-                    {changed && (
-                      <span className="rounded-md bg-info-soft px-2 py-0.5 text-xs text-info">
-                        Изменено
-                      </span>
-                    )}
                     {!node.active && (
                       <span className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
                         Неактивен
                       </span>
                     )}
                   </div>
+
 
                   <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
                     <button
@@ -245,15 +242,27 @@ export function DirectoryView({ dirKey }: { dirKey: DirectoryKey }) {
                         <Plus className="size-3.5" />
                       </button>
                     )}
-                    <button
-                      type="button"
-                      title={node.active ? "Деактивировать" : "Активировать"}
-                      aria-label={node.active ? "Деактивировать" : "Активировать"}
-                      onClick={() => handleToggleActive(node.id)}
-                      className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                    >
-                      {node.active ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
-                    </button>
+                    {isNew ? (
+                      <button
+                        type="button"
+                        title="Удалить"
+                        aria-label="Удалить"
+                        onClick={() => dir.dropNode(node.id)}
+                        className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                      >
+                        <Trash2 className="size-3.5" />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        title={node.active ? "Деактивировать" : "Активировать"}
+                        aria-label={node.active ? "Деактивировать" : "Активировать"}
+                        onClick={() => handleToggleActive(node.id)}
+                        className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                      >
+                        {node.active ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
+                      </button>
+                    )}
                   </div>
                 </>
               )}

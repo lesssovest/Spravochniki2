@@ -22,12 +22,20 @@ export type HistoryAction =
   | "Архивировать"
   | "Изменить уровень";
 
+export type HistorySection = {
+  action: HistoryAction;
+  groups: HistoryGroup[];
+};
+
 export type HistoryEntry = {
   id: string;
   timestamp: string; // ISO
   user: string;
-  action: HistoryAction;
-  groups: HistoryGroup[];
+  sections: HistorySection[];
+  /** @deprecated legacy shape kept for stored data migration */
+  action?: HistoryAction;
+  /** @deprecated legacy shape kept for stored data migration */
+  groups?: HistoryGroup[];
 };
 
 export type DirectoryKey = "org" | "processes" | "it-systems";
