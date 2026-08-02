@@ -127,22 +127,17 @@ function buildHistory(baseline: DirNode[], current: DirNode[]): HistoryEntry[] {
   });
 
   const ts = new Date().toISOString();
-  const entries: HistoryEntry[] = [];
-  const push = (action: HistoryEntry["action"], groups: HistoryGroup[]) => {
+  const sections: HistorySection[] = [];
+  const push = (action: HistorySection["action"], groups: HistoryGroup[]) => {
     if (!groups.length) return;
-    entries.push({
-      id: `${action}-${ts}-${entries.length}`,
-      timestamp: ts,
-      user: CURRENT_USER,
-      action,
-      groups,
-    });
+    sections.push({ action, groups });
   };
   push("Добавить", added);
   push("Редактировать", edited);
   push("Архивировать", archived);
   push("Изменить уровень", moved);
-  return entries;
+  if (!sections.length) return [];
+  return [{ id: `save-${ts}`, timestamp: ts, user: CURRENT_USER, sections }];
 }
 
 let counter = 0;
