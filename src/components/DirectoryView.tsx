@@ -241,15 +241,27 @@ export function DirectoryView({ dirKey }: { dirKey: DirectoryKey }) {
                         <Plus className="size-3.5" />
                       </button>
                     )}
-                    <button
-                      type="button"
-                      title={node.active ? "Деактивировать" : "Активировать"}
-                      aria-label={node.active ? "Деактивировать" : "Активировать"}
-                      onClick={() => handleToggleActive(node.id)}
-                      className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                    >
-                      {node.active ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
-                    </button>
+                    {isNew ? (
+                      <button
+                        type="button"
+                        title="Удалить"
+                        aria-label="Удалить"
+                        onClick={() => dir.dropNode(node.id)}
+                        className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                      >
+                        <Trash2 className="size-3.5" />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        title={node.active ? "Деактивировать" : "Активировать"}
+                        aria-label={node.active ? "Деактивировать" : "Активировать"}
+                        onClick={() => handleToggleActive(node.id)}
+                        className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                      >
+                        {node.active ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
+                      </button>
+                    )}
                   </div>
                 </>
               )}
