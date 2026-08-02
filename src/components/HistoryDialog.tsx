@@ -11,7 +11,7 @@ import {
   Check,
   X,
 } from "lucide-react";
-import type { HistoryAction, HistoryEntry } from "@/lib/directory-types";
+import type { HistoryAction, HistoryEntry, HistorySection } from "@/lib/directory-types";
 
 const ICONS: Record<HistoryAction, typeof Plus> = {
   Добавить: Plus,
@@ -26,9 +26,16 @@ function formatDate(iso: string) {
   return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} • ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
+function sectionsOf(entry: HistoryEntry): HistorySection[] {
+  if (entry.sections?.length) return entry.sections;
+  if (entry.action && entry.groups) return [{ action: entry.action, groups: entry.groups }];
+  return [];
+}
+
 function EntryCard({ entry }: { entry: HistoryEntry }) {
   const [open, setOpen] = useState(true);
-  const Icon = ICONS[entry.action] ?? Link2;
+  const sections = sectionsOf(entry);
+  const Icon = ICONS[sections[0]?.action ?? "Редактировать"] ?? Link2;
 
   return (
     <li className="relative pl-14 pb-8 last:pb-0">
@@ -39,8 +46,9 @@ function EntryCard({ entry }: { entry: HistoryEntry }) {
 
       <p className="text-sm text-muted-foreground">{formatDate(entry.timestamp)}</p>
       <p className="mt-1 text-[15px] text-foreground">
-        <span className="font-semibold">{entry.user}</span> выполнил(а) действие{" "}
-        <span className="font-semibold">{entry.action}</span>
+        <span className="font-semibold">{entry.user}</span> выполнил(а){" "}
+        {sections.length > 1 ? "действия" : "действие"}{" "}
+        <span className="font-semibold">{sections.map((s) => s.action).join(", ")}</span>
       </p>
 
       <button
@@ -54,36 +62,46 @@ function EntryCard({ entry }: { entry: HistoryEntry }) {
       </button>
 
       {open && (
-        <div className="mt-3 flex flex-col gap-3">
-          {entry.groups.map((group, gi) => (
-            <div key={gi} className="rounded-2xl bg-muted px-5 py-4">
-              <div className="flex items-start justify-between gap-3 border-b border-border pb-3">
-                <p className="font-semibold text-foreground">{group.title}</p>
-                {entry.action === "Редактировать" && (
-                  <span className="shrink-0 rounded-md bg-info-soft px-2 py-1 text-xs text-info">
-                    Изменено
-                  </span>
-                )}
-              </div>
-              <dl className="mt-3 flex flex-col gap-2">
-                {group.rows.map((row, ri) => (
-                  <div key={ri} className="grid grid-cols-1 gap-1 text-sm sm:grid-cols-3 sm:items-center">
-                    <dt className="text-muted-foreground">{row.label}</dt>
-                    <dd className="flex items-center gap-1.5 text-foreground">
-                      <Check className="size-4 shrink-0 text-info" />
-                      <span className="truncate" title={row.newValue}>
-                        {row.newValue}
-                      </span>
-                    </dd>
-                    <dd className="flex items-center gap-1.5 text-muted-foreground">
-                      <X className="size-4 shrink-0" />
-                      <span className="truncate" title={row.oldValue}>
-                        {row.oldValue}
-                      </span>
-                    </dd>
+        <div className="mt-3 flex flex-col gap-4">
+          {sections.map((section, si) => (
+            <div key={si} className="flex flex-col gap-3">
+              {sections.length > 1 && (
+                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                  {section.action}
+                </p>
+              )}
+              {section.groups.map((group, gi) => (
+                <div key={gi} className="rounded-2xl bg-muted px-5 py-4">
+                  <div className="flex items-start justify-between gap-3 border-b border-border pb-3">
+                    <p className="font-semibold text-foreground">{group.title}</p>
+                    <span className="shrink-0 rounded-md bg-info-soft px-2 py-1 text-xs text-info">
+                      {section.action}
+                    </span>
                   </div>
-                ))}
-              </dl>
+                  <dl className="mt-3 flex flex-col gap-2">
+                    {group.rows.map((row, ri) => (
+                      <div
+                        key={ri}
+                        className="grid grid-cols-1 gap-1 text-sm sm:grid-cols-3 sm:items-center"
+                      >
+                        <dt className="text-muted-foreground">{row.label}</dt>
+                        <dd className="flex items-center gap-1.5 text-foreground">
+                          <Check className="size-4 shrink-0 text-info" />
+                          <span className="truncate" title={row.newValue}>
+                            {row.newValue}
+                          </span>
+                        </dd>
+                        <dd className="flex items-center gap-1.5 text-muted-foreground">
+                          <X className="size-4 shrink-0" />
+                          <span className="truncate" title={row.oldValue}>
+                            {row.oldValue}
+                          </span>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
             </div>
           ))}
         </div>
