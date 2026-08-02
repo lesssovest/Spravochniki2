@@ -281,6 +281,7 @@ export function useDirectory(key: DirectoryKey) {
     nodes,
     history,
     changedIds,
+    newIds,
     isDirty,
     hydrated,
     addNode,
