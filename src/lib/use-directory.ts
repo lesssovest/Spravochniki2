@@ -6,6 +6,7 @@ import {
   type DirectoryKey,
   type HistoryEntry,
   type HistoryGroup,
+  type HistorySection,
 } from "./directory-types";
 import {
   ancestors,
