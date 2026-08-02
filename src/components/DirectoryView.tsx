@@ -102,7 +102,7 @@ export function DirectoryView({ dirKey }: { dirKey: DirectoryKey }) {
         if (hideInactive && !node.active) return null;
         if (matches && !matches.has(node.id)) return null;
         const isCollapsed = collapsed.has(node.id) && !matches;
-        const changed = dir.changedIds.has(node.id);
+        const isNew = dir.newIds.has(node.id);
         const isDropTarget = dropTarget?.id === node.id;
 
         return (
