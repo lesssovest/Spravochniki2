@@ -203,17 +203,13 @@ export function DirectoryView({ dirKey }: { dirKey: DirectoryKey }) {
                   </button>
 
                   <div className="flex shrink-0 items-center gap-2">
-                    {changed && (
-                      <span className="rounded-md bg-info-soft px-2 py-0.5 text-xs text-info">
-                        Изменено
-                      </span>
-                    )}
                     {!node.active && (
                       <span className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
                         Неактивен
                       </span>
                     )}
                   </div>
+
 
                   <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
                     <button
