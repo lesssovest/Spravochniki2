@@ -185,6 +185,15 @@ export function useDirectory(key: DirectoryKey) {
     return ids;
   }, [baseline, nodes]);
 
+  const newIds = useMemo(() => {
+    const before = snapshot(baseline);
+    const ids = new Set<string>();
+    snapshot(nodes).forEach((_now, id) => {
+      if (!before.has(id)) ids.add(id);
+    });
+    return ids;
+  }, [baseline, nodes]);
+
   const isDirty = changedIds.size > 0 || snapshot(baseline).size !== snapshot(nodes).size;
 
   const addNode = useCallback((parentId: string | null, name: string) => {
