@@ -11,6 +11,7 @@ import {
   History,
   Pencil,
   Plus,
+  Trash2,
   X,
 } from "lucide-react";
 import { AppSidebar } from "./AppSidebar";
