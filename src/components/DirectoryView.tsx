@@ -204,6 +204,11 @@ export function DirectoryView({ dirKey }: { dirKey: DirectoryKey }) {
                   </button>
 
                   <div className="flex shrink-0 items-center gap-2">
+                    {dir.changedIds.has(node.id) && !dir.newIds.has(node.id) && (
+                      <span className="rounded-md bg-info-soft px-2 py-0.5 text-xs text-info">
+                        Изменено
+                      </span>
+                    )}
                     {!node.active && (
                       <span className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
                         Неактивен
