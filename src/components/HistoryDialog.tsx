@@ -65,11 +65,6 @@ function EntryCard({ entry }: { entry: HistoryEntry }) {
         <div className="mt-3 flex flex-col gap-4">
           {sections.map((section, si) => (
             <div key={si} className="flex flex-col gap-3">
-              {sections.length > 1 && (
-                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                  {section.action}
-                </p>
-              )}
               {section.groups.map((group, gi) => (
                 <div key={gi} className="rounded-2xl bg-muted px-5 py-4">
                   <div className="flex items-start justify-between gap-3 border-b border-border pb-3">
