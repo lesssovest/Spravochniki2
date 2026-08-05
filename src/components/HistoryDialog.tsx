@@ -69,9 +69,6 @@ function EntryCard({ entry }: { entry: HistoryEntry }) {
                 <div key={gi} className="rounded-2xl bg-muted px-5 py-4">
                   <div className="flex items-start justify-between gap-3 border-b border-border pb-3">
                     <p className="font-semibold text-foreground">{group.title}</p>
-                    <span className="shrink-0 rounded-md bg-info-soft px-2 py-1 text-xs text-info">
-                      {section.action}
-                    </span>
                   </div>
                   <dl className="mt-3 flex flex-col gap-2">
                     {group.rows.map((row, ri) => (
